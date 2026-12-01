@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Hub demo</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span class="brand-name">Team Hub</span>
+    </div>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="side-foot">
+      <div class="role-box">
+        <span class="field-label" id="role-label">View as</span>
+        <div class="segmented" id="role-switch" role="group" aria-labelledby="role-label">
+          <button type="button" data-act="role" data-role="member">Member</button>
+          <button type="button" data-act="role" data-role="core">Core team</button>
+          <button type="button" data-act="role" data-role="owner">Owner</button>
+        </div>
+        <p class="signed" id="signed-in"></p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block" data-act="reset">Reset demo data</button>
+      <p class="demo-note">Portfolio demo. All data is invented and stays in this browser.</p>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
