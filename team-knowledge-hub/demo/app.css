@@ -360,4 +360,6 @@ a.row { color: inherit; }
 @media (max-width: 640px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .legend { flex-wrap: wrap; gap: 8px 16px; }
+  .home-grid, .split { grid-template-columns: minmax(0, 1fr); }
+  .card-head { flex-wrap: wrap; gap: 8px; }
 }
