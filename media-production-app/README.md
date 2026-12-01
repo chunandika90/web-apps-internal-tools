@@ -8,13 +8,13 @@ The agency produced short-form videos by hand across several tools: an AI video 
 
 ## Outcomes
 
-Owner's estimates as of December 2026. The app is still a prototype used by a small team; the numbers are not from system logs.
+Owner's estimates as of December 2026. The app has been live since November 2026 and is used by a small team; it is still early stage, and the numbers are not from system logs.
 
 | | Before | With the app |
 |---|---|---|
 | Videos per week | not counted; each video edited by hand | 50–100 high-resolution videos, with prompts taken from the content plan built on Instagram research |
 | Editing time per video | hours | 15–30 minutes |
-| Cost per finished video | not tracked until the monthly bill | about USD 5–20, mostly AI render cost, shown before Generate |
+| Cost per finished video | not tracked until the monthly bill | about USD 5–20, mostly AI render cost, shown before Generate. At 50–100 videos a week that is roughly USD 250–2,000 a week in render spend, paid per render |
 
 ## What was built
 
@@ -54,11 +54,14 @@ Why: the redesign changes the same single UI file those updates were changing.
 Agents: tagged the production code and image as a rollback point (`backup-before-redesign-20261123`), finished the redesign and deployed it.
 Result: live at 02:05 on 23 Nov, with the rollback point kept. The audit behind it (15 problems on the live screens) is in the UI redesign piece in this portfolio.
 
-**22–24 Nov: a cost cap on the MCP, then lifting it on purpose.**
-Decision: the MCP gets a cap of $20 per account per day, and anyone with MCP access may create characters, the same as in the app. On 23 Nov I lifted the cap and the daily limits for a test. On 24 Nov I kept them off: "I already asked for that."
-Why: I was still testing the MCP and wanted no limits during the trial. Each step had a backup, so it could be undone.
-Agents: backed up the server config before each change, wrote down the exact steps to restore the limits, and made the per-minute limit a setting instead of a hard-coded number.
-Result: in production with the limits off since 23 Nov. The agents were told not to restore them or ask again.
+**22–23 Nov: fix what the live screens told users wrong.**
+Decision: an audit of the live app found 15 problems. I approved the redesign that fixed them and shipped it on 23 Nov. Three of the fixes:
+- A video still rendering after 60 minutes was labelled "Failed", although nothing had failed and nothing extra was charged. It now shows an amber "Still rendering at the provider" panel with Check again.
+- Prices listed a cost per second for every resolution and named AI models. The form now shows one total price next to Generate, for exactly what the user picked.
+- Posting ticked every connected account by default and posted at once. It now starts with no account ticked and has a check step, because a post is public and cannot be undone.
+
+Agents: built the new screens, the price dock and the late-render panel, and tested them before the release.
+Result: live since 23 Nov. The audit and the design system are in the UI redesign piece of this portfolio.
 
 **24 Nov: the app and the MCP must match.**
 Decision: "from now on, what we build in the app must be the same as in the MCP."
@@ -72,23 +75,11 @@ Why: parallel agents had been overwriting each other's work, and each request ne
 Agents: set up the board, the lane rules, a release script and a check that shows which commit is live, and wrote the rules into each repo's instructions.
 Result: live. A request I make counts as a yes to deploy, inside a window.
 
-**25 Nov and 1 Dec: a fixed budget for trend research.**
-Decision: the research module that collects public posts and suggests video ideas keeps a fixed budget: $3.50 a day for the AI model, $1 a day for scraping, $120 a month. When scraping credits get low, the agents tell me and I buy them. On 1 Dec I raised the scraping cap to $3 a day.
-Why: scraping and model calls are paid per use, and the job runs every night.
-Agents: kept the caps as server settings, moved scraping to a new vendor on my request (28 Nov), and changed the cap when I asked.
-Result: live; I added the new vendor's token myself on 1 Dec.
-
 **26 Nov: content rules change only when I ask.**
 Decision: "the content policy file changes only if I ask for it and approve it." No agent may propose or make changes to it, locally or on the server.
 Why: what the app may generate is my call as the business owner.
 Agents: report anything that touches the rules as found, with no proposal. A pending caption check item in the policy work was cancelled.
 Result: rule in force; the caption item is marked cancelled on the board.
-
-**24–26 Nov: cutting work I did not ask for.**
-Decision: a preset update across 16 calendar slots that I had not asked for was removed: "take it out, I didn't ask for that update." On 26 Nov I also dropped a separate access key for the content agents and parked a plan to move the server to another region.
-Why: I review what ships. Work nobody requested adds review and release time and makes it harder to see what changed.
-Agents: removed the preset change, switched the content agents back to the standard MCP access, and kept the server move material in one folder for later.
-Result: done; the server move is parked, not deleted.
 
 Cost: the agent work ran on a flat $200 a month Claude plan. AI renders are paid per render, and the app shows the price before Generate (for example, an image model added on 25 Nov at an estimated $0.084 per image).
 
