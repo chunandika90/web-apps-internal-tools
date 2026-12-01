@@ -21,4 +21,4 @@ Each folder has a case study (`README.md`: problem, what was built, stack, decis
 
 ## Testing
 
-Tested 1 Dec 2026 with Playwright (Chromium) as a user: each demo's main flows clicked through on the file URL, then every page opened through a local static server at `/web-apps-internal-tools/`. Console errors: 0. Outside requests: 0. Broken links from `index.html`: 0. Per-demo results are in each case study under "Test". Not tested yet: the live GitHub Pages URL.
+Tested 1 Dec 2026 with Playwright (Chromium) as a user: each demo's main flows clicked through on the file URL, then every page opened through a local static server at `/web-apps-internal-tools/`. Console errors: 0. Outside requests: 0. Broken links from `index.html`: 0. Per-demo results are in each case study under "Test". The live GitHub Pages site was checked on 1 Dec 2026: every page and link returned 200.
