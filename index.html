@@ -6,81 +6,105 @@
 <title>Web apps and internal tools</title>
 <meta name="description" content="Four web apps and internal tools with working demos: a media production app, a team knowledge hub, an AI agent team dashboard, and an agency website with its own CMS.">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0d0f14; --card: #151925; --line: #2a3142; --text: #e9ecf2; --body: #b8c0cc; --muted: #9aa3b2; --accent: #ff7a3d; --accent2: #ff9d6b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { color: var(--accent2); text-decoration: underline; }
-  main { max-width: 1120px; margin: 0 auto; padding: 48px 28px 56px; }
-  h1 { font-size: 38px; line-height: 1.12; letter-spacing: -.02em; margin: 0; max-width: 860px; }
-  h1 span { color: var(--accent); }
-  .lead { font-size: 17px; color: var(--body); max-width: 780px; margin: 16px 0 36px; }
-  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .work { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
-  .work img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
-  .work .body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-  .work .n { color: var(--accent); font-weight: 700; font-size: 13px; }
-  .work h2 { font-size: 19px; margin: 4px 0 6px; }
-  .work p { margin: 0 0 8px; color: var(--body); }
-  .work .facts { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
-  .work .links { display: flex; gap: 18px; margin-top: auto; font-weight: 600; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 13px; max-width: 780px; }
-  @media (max-width: 820px) { .works { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+:root{--paper:#fdfdfb;--ink:#27358f;--ink-soft:#5d68aa;--rule:#c9cde6;--stamp:#c23b32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--stamp);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 28px 56px}
+.kicker{font-size:16px;font-weight:600;color:var(--ink-soft);padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.kicker a{color:var(--ink-soft)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin-top:40px;max-width:20ch}
+.lead{font-size:18px;margin:18px 0 40px;max-width:44em}
+.works{border-top:2px solid var(--ink)}
+.work{display:grid;grid-template-columns:52px 320px 1fr 150px;gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:start}
+.work .n{font-family:"DotGothic16",ui-monospace,monospace;color:#2b2f3a;font-size:22px;line-height:1.2}
+.work .shot{display:block;border-radius:3px}
+.work img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1.5px solid var(--ink);border-radius:3px;background:#fff}
+.work h2{font-size:22px;font-weight:800;line-height:1.25}
+.work p{margin-top:6px;font-size:16px}
+.work .stack{margin-top:8px;font-size:14px;color:var(--ink-soft)}
+.work .facts{font-size:14px;color:var(--ink-soft)}
+.go{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-weight:600;font-size:15px}
+.go .btn{background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;padding:9px 16px}
+.go .btn:hover{background:#1c2770}
+footer{margin-top:40px;padding-top:14px;border-top:2px solid var(--ink);font-size:15px;color:var(--ink-soft)}
+footer p{max-width:52em}
+@media (max-width:900px){
+  .work{grid-template-columns:40px 220px 1fr}
+  .go{grid-column:3;flex-direction:row;align-items:center;gap:18px}
+}
+@media (max-width:620px){
+  .wrap{padding:20px 16px 48px}
+  h1{margin-top:28px}
+  .lead{font-size:17px;margin-bottom:28px}
+  .work{grid-template-columns:1fr;gap:12px}
+  .go{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Four web apps and internal tools, each with a <span>demo you can click</span>.</h1>
+<main class="wrap">
+  <div class="kicker"><a href="https://chunandika90.github.io/">Andika</a>, web apps and internal tools</div>
+  <h1>Four web apps and internal tools, each with a demo you can click.</h1>
   <p class="lead">Built 14 Nov – 1 Dec 2026, mostly with a team of Claude Code role agents that I directed as product owner. Three of the real apps run on a server with private code; each demo here is a static rebuild of the main flows with sample data saved in your browser. Product, client and people names are replaced.</p>
 
   <div class="works">
     <article class="work">
-      <a href="media-production-app/demo/index.html"><img src="media-production-app/screenshots/03-calendar.png" alt="Content calendar for December 2026 with video slots per character"></a>
-      <div class="body">
-        <div class="n">01</div>
+      <div class="n">01</div>
+      <a class="shot" href="media-production-app/demo/index.html"><img src="media-production-app/screenshots/03-calendar.png" alt="Content calendar for December 2026 with video slots per character"></a>
+      <div>
         <h2>Media production app</h2>
         <p>Generate AI images and videos from presets, plan one video per character per day, keep a library, track cost per render.</p>
-        <div class="facts">449 commits · 127 end-to-end test files · Node.js, SQLite</div>
-        <div class="links"><a href="media-production-app/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/media-production-app">Case study</a></div>
+        <div class="stack">Node.js, SQLite</div>
+        <div class="facts">449 commits, 127 end-to-end test files</div>
       </div>
+      <div class="go"><a class="btn" href="media-production-app/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/media-production-app">Case study</a></div>
     </article>
 
     <article class="work">
-      <a href="team-knowledge-hub/demo/index.html"><img src="team-knowledge-hub/screenshots/01-home-knowledge-map.png" alt="Knowledge map with modules and items linked as a graph"></a>
-      <div class="body">
-        <div class="n">02</div>
+      <div class="n">02</div>
+      <a class="shot" href="team-knowledge-hub/demo/index.html"><img src="team-knowledge-hub/screenshots/01-home-knowledge-map.png" alt="Knowledge map with modules and items linked as a graph"></a>
+      <div>
         <h2>Team knowledge hub</h2>
         <p>Guides, a reviewed reference library, content orders and an assistant for freelancers outside the core team.</p>
-        <div class="facts">347 API tests passing · Node.js, SQLite, Claude API</div>
-        <div class="links"><a href="team-knowledge-hub/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/team-knowledge-hub">Case study</a></div>
+        <div class="stack">Node.js, SQLite, Claude API</div>
+        <div class="facts">347 API tests passing</div>
       </div>
+      <div class="go"><a class="btn" href="team-knowledge-hub/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/team-knowledge-hub">Case study</a></div>
     </article>
 
     <article class="work">
-      <a href="agent-team-dashboard/demo/index.html"><img src="agent-team-dashboard/screenshots/01-overview-task-board.png" alt="Dashboard with task board columns and agent status"></a>
-      <div class="body">
-        <div class="n">03</div>
+      <div class="n">03</div>
+      <a class="shot" href="agent-team-dashboard/demo/index.html"><img src="agent-team-dashboard/screenshots/01-overview-task-board.png" alt="Dashboard with task board columns and agent status"></a>
+      <div>
         <h2>AI agent team dashboard</h2>
         <p>Task board, what each agent is doing, actions per agent, hours and API cost, read from session transcripts.</p>
-        <div class="facts">27.6 agent hours · 111 tasks · D3</div>
-        <div class="links"><a href="agent-team-dashboard/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/agent-team-dashboard">Case study</a></div>
+        <div class="stack">D3</div>
+        <div class="facts">27.6 agent hours, 111 tasks</div>
       </div>
+      <div class="go"><a class="btn" href="agent-team-dashboard/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/agent-team-dashboard">Case study</a></div>
     </article>
 
     <article class="work">
-      <a href="agency-website-cms/demo/index.html"><img src="agency-website-cms/screenshots/01-home.png" alt="Agency home page with latest articles"></a>
-      <div class="body">
-        <div class="n">04</div>
+      <div class="n">04</div>
+      <a class="shot" href="agency-website-cms/demo/index.html"><img src="agency-website-cms/screenshots/01-home.png" alt="Agency home page with latest articles"></a>
+      <div>
         <h2>Agency website with its own CMS</h2>
         <p>Company profile and blog with drafts, versions, an SEO tab, required alt text and instant refresh on publish.</p>
-        <div class="facts">Next.js 16 · Payload CMS · JSON-LD and sitemap</div>
-        <div class="links"><a href="agency-website-cms/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/agency-website-cms">Case study</a></div>
+        <div class="stack">Next.js 16, Payload CMS, JSON-LD and sitemap</div>
       </div>
+      <div class="go"><a class="btn" href="agency-website-cms/demo/index.html">Open demo</a><a href="https://github.com/chunandika90/web-apps-internal-tools/tree/main/agency-website-cms">Case study</a></div>
     </article>
   </div>
 
-  <footer>Demos save changes in your browser's localStorage. Each demo has a "Reset demo data" control. Numbers come from git history, test runs and the data in each page; sources are in each case study.</footer>
+  <footer><p>Demos save changes in your browser's localStorage. Each demo has a "Reset demo data" control. Numbers come from git history, test runs and the data in each page; sources are in each case study.</p></footer>
 </main>
 </body>
 </html>
