@@ -6,6 +6,16 @@ An internal web app for a small content agency. The team writes a brief, generat
 
 The agency produced short-form videos by hand across several tools: an AI video site, a spreadsheet calendar, a chat group for approvals, and each platform's own upload page. Costs per render were invisible until the monthly bill, nobody could see which video belonged to which day or account, and the same character looked different from one video to the next.
 
+## Outcomes
+
+Owner's estimates as of December 2026. The app is still a prototype used by a small team; the numbers are not from system logs.
+
+| | Before | With the app |
+|---|---|---|
+| Videos per week | not counted; each video edited by hand | 50–100 high-resolution videos, with prompts taken from the content plan built on Instagram research |
+| Editing time per video | hours | 15–30 minutes |
+| Cost per finished video | not tracked until the monthly bill | about USD 5–20, mostly AI render cost, shown before Generate |
+
 ## What was built
 
 - **Studio**: pick Image or Video, choose a preset (UGC review, talking head, street interview, podcast, product shot and others), add a saved character, a dialogue and a logo, see the price and wait time before pressing Generate.
