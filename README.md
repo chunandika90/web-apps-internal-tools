@@ -9,7 +9,7 @@ Live page: https://chunandika90.github.io/web-apps-internal-tools/ (open `index.
 | 01 | [Media production app](media-production-app/) | [demo](media-production-app/demo/index.html) | AI image and video generation from presets, a content calendar with one video per character per day, library, cost per render. 449 commits, 127 end-to-end test files. |
 | 02 | [Team knowledge hub](team-knowledge-hub/) | [demo](team-knowledge-hub/demo/index.html) | Guides, a reviewed reference library, content orders and an assistant for freelancers. 347 API tests passing. |
 | 03 | [AI agent team dashboard](agent-team-dashboard/) | [demo](agent-team-dashboard/demo/index.html) | Task board, agent activity, hours and API cost read from Claude Code transcripts. 27.6 agent hours, 111 tasks in the snapshot. |
-| 04 | [Agency website with its own CMS](agency-website-cms/) | [demo](agency-website-cms/demo/index.html) | Company profile and blog with drafts, versions, SEO tab, required alt text and instant refresh on publish. |
+| 04 | [Client website with its own CMS](agency-website-cms/) | [demo](agency-website-cms/demo/index.html) | Company profile and blog with drafts, versions, SEO tab, required alt text and instant refresh on publish. |
 
 Each folder has a case study (`README.md`: problem, what was built, stack, decisions, numbers with sources), screenshots of the real app, and proof screenshots of the demo (`screenshots/demo-*.png`).
 

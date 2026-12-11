@@ -1,10 +1,10 @@
-# Agency website with its own CMS
+# Client website with its own CMS
 
-A company profile and blog for a digital marketing agency, with a separate admin CMS so non-technical staff can write and publish articles. The website updates within seconds of a publish and is set up for search from day one.
+A company profile and blog for a client, with a separate admin CMS so non-technical staff can write and publish articles. The website updates within seconds of a publish and is set up for search from day one.
 
 ## The business problem
 
-The agency needed a site that ranks for its articles and that the team can update without a developer. Page builders were slow and produced weak SEO markup; a plain static site meant every new article needed a developer.
+The client needed a site that ranks for its articles and that the team can update without a developer. Page builders were slow and produced weak SEO markup; a plain static site meant every new article needed a developer.
 
 ## What was built
 

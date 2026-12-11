@@ -1,10 +1,10 @@
 # Media production web app
 
-An internal web app for a small content agency. The team writes a brief, generates images and short videos through AI models, adds captions, keeps everything in a shared library, plans one video per character per day on a content calendar, and posts to the clients' social accounts. I owned the product and ran the build with a team of Claude Code agents (front end, back end, QA, security, ops, release, product, docs).
+An internal web app for a small content team. The team writes a brief, generates images and short videos through AI models, adds captions, keeps everything in a shared library, plans one video per character per day on a content calendar, and posts to the clients' social accounts. I owned the product and ran the build with a team of Claude Code agents (front end, back end, QA, security, ops, release, product, docs).
 
 ## The business problem
 
-The agency produced short-form videos by hand across several tools: an AI video site, a spreadsheet calendar, a chat group for approvals, and each platform's own upload page. Costs per render were invisible until the monthly bill, nobody could see which video belonged to which day or account, and the same character looked different from one video to the next.
+The team produced short-form videos by hand across several tools: an AI video site, a spreadsheet calendar, a chat group for approvals, and each platform's own upload page. Costs per render were invisible until the monthly bill, nobody could see which video belonged to which day or account, and the same character looked different from one video to the next.
 
 ## Outcomes
 
