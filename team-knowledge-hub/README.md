@@ -44,7 +44,7 @@ Knowledge lived in chat threads: good hooks, caption patterns, reference account
 
 ## Screenshots
 
-Taken on 1 Dec 2026 from a local copy with the hub's own demo data (fictional demo accounts) and its mock assistant. Brand names were replaced with "Team Hub" and "Media Studio" before capture. The UI is in Indonesian, the team's working language.
+Taken on 1 Dec 2026 from a local copy with the hub's own demo data (fictional demo accounts) and its mock assistant. Brand names were replaced with "Team Hub" and "Media Studio" before capture. One agent name was replaced in the images afterwards. The UI is in Indonesian, the team's working language.
 
 | File | Screen |
 |---|---|
