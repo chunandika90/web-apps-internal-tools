@@ -1,6 +1,6 @@
 'use strict';
 
-const STORAGE_KEY = 'agency-cms-demo:v1';
+const STORAGE_KEY = 'agency-cms-demo:v2';
 const SCHEMA_VERSION = 1;
 const PER_PAGE = 6;
 const VERSION_LIMIT = 10;

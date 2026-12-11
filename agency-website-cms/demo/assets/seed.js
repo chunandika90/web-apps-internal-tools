@@ -7,7 +7,7 @@ const SEED_CATEGORIES = [
 ];
 
 const SEED_COMPANY = {
-  name: 'Marketing Agency',
+  name: 'Sample Company',
   tagline: 'Content and digital ads for growing businesses',
   about: 'We help small and growing businesses plan content, produce short video and run digital ads they can measure.\n\nA small team handles each client from the first plan to the monthly report, so you always talk to the people doing the work.',
   services: [

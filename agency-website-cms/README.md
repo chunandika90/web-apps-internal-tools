@@ -20,13 +20,12 @@ The agency needed a site that ranks for its articles and that the team can updat
 - Image uploads up to 15 MB, converted to WebP at 400, 800 and 1600 px. SVG is refused. Alt text is required.
 - Company profile (name, tagline, logo, about, services, WhatsApp, email, address, social links).
 - Every publish, edit or delete calls the website's revalidate endpoint, so the site shows the change without a rebuild.
-- One admin account created from environment variables on first start; the default "create first user" page is blocked.
 
 ## Stack
 
 - Website: Next.js 16, server-rendered, content cached and refreshed on publish.
 - CMS: Payload 3 on Next.js with SQLite, the official SEO plugin.
-- Both in Docker; login attempts rate-limited per IP at the CDN.
+- Both in Docker.
 
 ## Key decisions and why
 
@@ -35,7 +34,7 @@ The agency needed a site that ranks for its articles and that the team can updat
 | CMS and website as two apps | The admin can be locked down and kept out of search, and the public site stays fast. |
 | On-demand revalidation instead of rebuilds | A new article is live in seconds and the site still serves cached pages. |
 | Alt text required, SVG refused, images converted to WebP | Accessibility and page speed are enforced by the CMS, not by staff remembering. |
-| SQLite and one admin | The agency has one editor; no database server to run. |
+| SQLite | No database server to run. |
 
 ## Numbers you can check
 
@@ -47,7 +46,7 @@ Checked on 1 Dec 2026 in a local copy with sample articles:
 
 ## Screenshots
 
-Sample company name ("Marketing Agency", the CMS default), sample articles, and free Mixkit stock photos. Taken at 1440 px. The site language is Indonesian.
+Sample company name ("Sample Company"; the name was edited into screenshots 01 to 03), sample articles, and free Mixkit stock photos. Taken at 1440 px. The site language is Indonesian.
 
 | File | Screen |
 |---|---|
@@ -72,3 +71,5 @@ Proof screenshots: `screenshots/demo-01-home.png` to `demo-06-home-mobile.png`.
 ## Test
 
 1 Dec 2026, Playwright (Chromium) on the file URL at 1440×900: 46 checks passed, including save blocked without alt text, publish → live on home, title edit → public page updated, version restore, unpublish → 404 with noindex, HTML sanitizing, persistence, reset, and no sideways scroll at 390×844. Console errors: 0. Outside requests: 0. Also opened through a local static server at `/web-apps-internal-tools/`: 0 errors, CMS list shows 9 articles. CMS screens below 760 px wide not checked.
+
+11 Dec 2026, after renaming the sample company: save blocked without alt text, publish shows on home and survives a reload, no sideways scroll at 390×844, 0 console errors, 0 outside requests. Demo screenshots retaken.
